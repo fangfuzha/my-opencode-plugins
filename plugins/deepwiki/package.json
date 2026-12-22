@@ -1,0 +1,33 @@
+{
+  "name": "opencode-deepwiki-plugin",
+  "version": "1.0.0",
+  "description": "OpenCode plugin that provides the DeepWiki MCP server and a matching skill for reading and questioning public GitHub repository wikis.",
+  "type": "module",
+  "license": "MIT",
+  "author": "fangfuzha",
+  "homepage": "https://github.com/fangfuzha/my-opencode-plugins/tree/main/plugins/deepwiki",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fangfuzha/my-opencode-plugins.git",
+    "directory": "plugins/deepwiki"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "mcp",
+    "deepwiki",
+    "skill"
+  ],
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "skills",
+    "icon.png",
+    "icon-dark.png"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "^2.6.7"
+  }
+}

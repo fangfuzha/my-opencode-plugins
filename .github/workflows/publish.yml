@@ -1,0 +1,78 @@
+name: Publish plugin
+
+on:
+  push:
+    tags:
+      - "context7-v*"
+      - "deepwiki-v*"
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: "Plugin to publish"
+        required: true
+        type: choice
+        options:
+          - context7
+          - deepwiki
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate and test
+        run: |
+          npm run validate
+          npm test
+
+      - name: Resolve plugin and version
+        id: release
+        shell: bash
+        env:
+          INPUT_PLUGIN: ${{ inputs.plugin }}
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            plugin="${INPUT_PLUGIN}"
+            case "$plugin" in
+              context7|deepwiki) ;;
+              *) echo "Unsupported plugin: $plugin" >&2; exit 1 ;;
+            esac
+            version="$(node -p "require('./plugins/${plugin}/package.json').version")"
+          else
+            tag="${GITHUB_REF_NAME}"
+            case "$tag" in
+              context7-v*) plugin="context7" ;;
+              deepwiki-v*) plugin="deepwiki" ;;
+              *) echo "Unsupported release tag: $tag" >&2; exit 1 ;;
+            esac
+            version="${tag#${plugin}-v}"
+            package_version="$(node -p "require('./plugins/${plugin}/package.json').version")"
+            if [ "$version" != "$package_version" ]; then
+              echo "Tag version ($version) does not match plugins/${plugin}/package.json ($package_version)" >&2
+              exit 1
+            fi
+          fi
+
+          echo "plugin=${plugin}" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to npm
+        working-directory: plugins/${{ steps.release.outputs.plugin }}
+        run: npm publish --access public

@@ -1,0 +1,33 @@
+{
+  "name": "opencode-context7-plugin",
+  "version": "1.0.0",
+  "description": "OpenCode plugin that provides the Context7 MCP server and a matching skill for current library and framework documentation.",
+  "type": "module",
+  "license": "MIT",
+  "author": "fangfuzha",
+  "homepage": "https://github.com/fangfuzha/my-opencode-plugins/tree/main/plugins/context7",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fangfuzha/my-opencode-plugins.git",
+    "directory": "plugins/context7"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "mcp",
+    "context7",
+    "skill"
+  ],
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "skills",
+    "icon.png",
+    "icon-dark.png"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "^2.6.7"
+  }
+}
