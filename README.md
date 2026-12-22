@@ -120,12 +120,12 @@ npm test
 
 ### 当前状态（已完成）
 
-两个包的初版 `1.0.0` 已发布到 npm，且已配置 Trusted Publisher（`publish.yml`，权限包含 `publish` 与 `stage publish`）：
+两个包已发布到 npm，且已配置 Trusted Publisher（`publish.yml`，权限包含 `publish` 与 `stage publish`）：
 
-- `opencode-context7-plugin@1.0.0`
-- `opencode-deepwiki-plugin@1.0.0`
+- `opencode-context7-plugin`：`1.0.0`（本地首次发布）、`1.0.1`（GitHub Actions OIDC 发布，含 provenance）
+- `opencode-deepwiki-plugin`：`1.0.0`（本地首次发布）、`1.0.1`（GitHub Actions OIDC 发布，含 provenance）
 
-首次发布新包时 npm 会先创建一个 `0.0.0-stage` 占位版本，真正的 `1.0.0` 会在几分钟后出现并成为 `latest`。这是 npm 的正常处理流程，不要重复发布，也不要 unpublish `0.0.0-stage`。
+首次发布新包时 npm 会先创建一个 `0.0.0-stage` 占位版本，真正的版本会在几分钟后出现并成为 `latest`。这是 npm 的正常处理流程，不要重复发布，也不要 unpublish `0.0.0-stage`。
 
 ### 首次发布（仅新增包时需要）
 

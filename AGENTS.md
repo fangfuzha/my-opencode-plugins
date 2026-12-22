@@ -131,6 +131,9 @@ npm test
 - 两个包的初版 `1.0.0` 已发布到 npm：
   - `opencode-context7-plugin@1.0.0`（9 个文件，含 `skills/context7/references/`）
   - `opencode-deepwiki-plugin@1.0.0`（7 个文件）
+- `1.0.1` 已通过 `.github/workflows/publish.yml` 的 Trusted Publishing（OIDC）发布，并带有 SLSA provenance：
+  - `opencode-context7-plugin@1.0.1`
+  - `opencode-deepwiki-plugin@1.0.1`
 - 两个包的 Trusted Publisher 已配置：GitHub Actions、仓库 `fangfuzha/my-opencode-plugins`、workflow `publish.yml`，权限为 `publish, stage publish`。
 - 后续版本通过 `.github/workflows/publish.yml` + npm Trusted Publishing（OIDC）发布，不需要 `NPM_TOKEN`。
 - 首次发布新包时 registry 会生成 `0.0.0-stage` 占位版本（`stub: true`），真正的 `1.0.0` 异步处理完成后才出现并成为 `latest`；看到占位版本时等待几分钟并用 `npm view <pkg> versions --json` 复查，不要重复发布，也不要 unpublish 该占位版本。
