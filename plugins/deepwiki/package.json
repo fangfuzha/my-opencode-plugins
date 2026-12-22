@@ -1,6 +1,6 @@
 {
   "name": "opencode-deepwiki-plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OpenCode plugin that provides the DeepWiki MCP server and a matching skill for reading and questioning public GitHub repository wikis.",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "opencode-context7-plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OpenCode plugin that provides the Context7 MCP server and a matching skill for current library and framework documentation.",
   "type": "module",
   "license": "MIT",
