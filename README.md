@@ -53,9 +53,9 @@
 ~/.config/opencode/plugins/deepwiki/
 ```
 
-### 方式二：发布为 npm 包后
+### 方式二：从 npm 安装
 
-`plugins/context7` 与 `plugins/deepwiki` 各自都是独立的 npm 包，发布后可以：
+`plugins/context7` 与 `plugins/deepwiki` 已各自作为独立 npm 包发布：
 
 ```sh
 opencode plugin add opencode-context7-plugin
@@ -84,6 +84,7 @@ opencode plugin list     # 应出现 context7 与 deepwiki 插件
 .github/
   workflows/
     publish.yml                   # GitHub Actions：npm Trusted Publishing（OIDC）
+AGENTS.md                         # 开发与发布指引
 plugins/
   context7/
     package.json
@@ -117,9 +118,18 @@ npm test
 
 发布使用 npm 的 [Trusted Publishing](https://docs.npmjs.com/trusted-publishers)（OIDC），不需要在 GitHub 里保存 `NPM_TOKEN`。工作流文件为 `.github/workflows/publish.yml`。
 
-### 首次发布
+### 当前状态（已完成）
 
-Trusted Publishing 只能绑定到已经存在于 npm 上的包，所以两个包各自需要先在本地手动发布一次：
+两个包的初版 `1.0.0` 已发布到 npm，且已配置 Trusted Publisher（`publish.yml`，权限包含 `publish` 与 `stage publish`）：
+
+- `opencode-context7-plugin@1.0.0`
+- `opencode-deepwiki-plugin@1.0.0`
+
+首次发布新包时 npm 会先创建一个 `0.0.0-stage` 占位版本，真正的 `1.0.0` 会在几分钟后出现并成为 `latest`。这是 npm 的正常处理流程，不要重复发布，也不要 unpublish `0.0.0-stage`。
+
+### 首次发布（仅新增包时需要）
+
+Trusted Publishing 只能绑定到已经存在于 npm 上的包，所以全新包名需要先在本地手动发布一次（交互终端中完成 2FA）：
 
 ```sh
 npm login
@@ -129,11 +139,9 @@ cd ../deepwiki
 npm publish --access public
 ```
 
-### 配置 Trusted Publisher
+### Trusted Publisher 配置（当前两个包已配置）
 
-把仓库推到 GitHub（`fangfuzha/my-opencode-plugins`）后，分别打开两个包的 npm 页面：
-
-**Settings → Trusted publishing → GitHub Actions**
+在 npmjs.com 包的 **Settings → Trusted publishing → GitHub Actions** 中配置：
 
 | 字段 | 值 |
 |---|---|
@@ -151,7 +159,7 @@ npm trust github opencode-context7-plugin --repo fangfuzha/my-opencode-plugins -
 npm trust github opencode-deepwiki-plugin --repo fangfuzha/my-opencode-plugins --file publish.yml --allow-publish
 ```
 
-配置完成后要在 2 天内完成第一次成功发布，否则配置会过期，需要删除后重新创建。
+配置完成后要在 2 天内完成第一次成功发布，否则配置会过期，需要删除后重新创建。可用 `npm trust list <包名>` 检查当前配置。
 
 ### 后续发布
 
